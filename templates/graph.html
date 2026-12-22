@@ -1,0 +1,86 @@
+{% extends 'index.html' %}
+
+{% block navbar %}
+<nav id="navbar" class="navbar nav-menu">
+    <ul>
+        <li><a href="{{url_for('home')}}" class="nav-link scrollto"><i class="bx bx-home"></i> <span>Home</span></a></li>
+        <li><a href="{{url_for('view_data')}}" class="nav-link scrollto"><i class="bx bx-server"></i><span>View Data</span></a></li>
+        <li><a href="{{url_for('algorithm')}}" class="nav-link scrollto"><i class="bx bx-file-blank"></i> <span>Algorithm</span></a></li>
+        <li><a href="{{url_for('prediction')}}" class="nav-link scrollto"><i class="bx bx-bar-chart"></i> <span>Prediction</span></a></li>
+        <li><a href="{{url_for('graph')}}" class="nav-link scrollto active"><i class="bx bx-book-content"></i> <span>Graph</span></a></li>
+        <li><a href="{{url_for('index')}}" class="nav-link scrollto"><i class="bx bx-log-out"></i> <span>LogOut</span></a></li>
+    </ul>
+</nav>
+{% endblock %}
+
+{% block content %}
+<section class="contact">
+    <center>
+        <div class="section-title">
+            <h2>Model Accuracy Graph</h2>
+        </div>
+
+        <div class="col-lg-8">
+            <canvas id="accuracyChart" style="width:100%; height:500px;"></canvas>
+        </div>
+    </center>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const ctx = document.getElementById('accuracyChart').getContext('2d');
+
+const chart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['ANN', 'KNN', 'SVM', 'XGBoost'],
+        datasets: [{
+            label: 'Accuracy (%)',
+            data: [79.32, 86.56, 63.96, 97.44],
+            backgroundColor: [
+                'rgba(54, 162, 235, 0.7)',
+                'rgba(255, 159, 64, 0.7)',
+                'rgba(75, 192, 192, 0.7)',
+                'rgba(255, 99, 132, 0.7)'
+            ],
+            borderRadius: 10
+        }]
+    },
+    options: {
+        animation: {
+            duration: 2000,
+            easing: 'linear'   // ✅ smooth stop at exact value
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                max: 100,
+                title: {
+                    display: true,
+                    text: 'Accuracy (%)'
+                }
+            }
+        },
+        plugins: {
+            legend: {
+                display: true,
+                labels: {
+                    boxWidth: 0   // ✅ removes color box but keeps text
+                }
+            },
+            tooltip: {
+                enabled: true
+            }
+        }
+    }
+});
+
+// click to replay animation
+document.getElementById('accuracyChart').onclick = () => {
+    chart.reset();
+    chart.update();
+};
+</script>
+
+{% endblock %}

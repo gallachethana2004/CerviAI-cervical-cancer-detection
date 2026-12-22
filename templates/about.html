@@ -1,0 +1,64 @@
+{% extends 'index.html' %}
+
+{% block navbar %}
+<nav id="navbar" class="navbar nav-menu">
+  <ul>
+    <li>
+      <a href="{{ url_for('index') }}" class="nav-link scrollto">
+        <i class="bx bx-home"></i> <span>Home</span>
+      </a>
+    </li>
+    <li>
+      <a href="{{ url_for('about') }}" class="nav-link scrollto active">
+        <i class="bx bx-user"></i> <span>About</span>
+      </a>
+    </li>
+    <li>
+      <a href="{{ url_for('register') }}" class="nav-link scrollto">
+        <i class="bx bx-file-blank"></i> <span>Register</span>
+      </a>
+    </li>
+    <li>
+      <a href="{{ url_for('login') }}" class="nav-link scrollto">
+        <i class="bx bx-book-content"></i> <span>Login</span>
+      </a>
+    </li>
+  </ul>
+</nav>
+{% endblock %}
+
+{% block content %}
+<section id="about" class="about">
+  <div class="container" data-aos="fade-up">
+
+    <div class="section-title">
+      <h2>About</h2>
+    </div>
+
+    <div class="row">
+
+      <div class="col-lg-4">
+        <img src="{{ url_for('static', filename='img/about.jpg') }}" class="img-fluid" alt="About Image">
+      </div>
+
+      <div class="col-lg-8 pt-4 pt-lg-0 content">
+        <p>
+          This innovative web-based framework for cervical cancer detection harnesses advanced machine learning
+          techniques to enhance early diagnosis and treatment. By utilizing deep learning models trained on extensive
+          datasets, the system can accurately detect precancerous and cancerous lesions from cervical images, leading to
+          improved detection rates.
+
+          The platform features an intuitive and user-friendly interface, making it easily accessible for healthcare
+          professionals and enabling quick, reliable analysis. Its robust architecture supports real-time data
+          processing, ensuring efficient performance in clinical environments.
+
+          By integrating cutting-edge technology with practical medical applications, this system aims to reduce
+          cervical cancer mortality through early, precise, and efficient detection.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+{% endblock %}
